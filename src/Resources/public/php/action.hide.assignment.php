@@ -6,11 +6,8 @@
     session_start();
     require_once $_SERVER['DOCUMENT_ROOT'] . '/../vendor/autoload.php';
     
-    // Connect to DB
-    $dbh = new mysqli("localhost", "staging_user", 'q&U,zA(+WUK$kQ!cZB', "staging_contao_5_3");
-    if ($dbh->connect_error) {
-        die("Connection failed: " . $dbh->connect_error);
-    }
+    // Connect to DB (credentials come from the site's .env.local via db.php)
+    $dbh = require __DIR__ . '/db.php';
 
     $myfile = fopen("logs/psy_work_form_hide_assignment_".$_POST['assignment_id'] . "_" .date('m_d_Y_H:i:s').".txt", "w") or die("Unable to open file!");
 

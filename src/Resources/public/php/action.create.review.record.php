@@ -4,11 +4,8 @@
     session_start();
     require_once $_SERVER['DOCUMENT_ROOT'] . '/../vendor/autoload.php';
     
-    // Connect to DB
-    $dbh = new mysqli("localhost", "staging_user", 'q&U,zA(+WUK$kQ!cZB', "staging_contao_5_3");
-    if ($dbh->connect_error) {
-        die("Connection failed: " . $dbh->connect_error);
-    }
+    // Connect to DB (credentials come from the site's .env.local via db.php)
+    $dbh = require __DIR__ . '/db.php';
 
     
     // If our psy_id was actually passed to us
