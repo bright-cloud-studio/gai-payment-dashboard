@@ -11,6 +11,7 @@ use Bcs\Model\Service;
 use Bcs\Model\Transaction;
 use Bcs\Model\TransactionMisc;
 
+use Contao\Config;
 use Contao\Controller;
 use Contao\Database;
 use Contao\Environment;
@@ -57,6 +58,9 @@ class TemplateHooks
             $template->assignments_last_month = $this->calculateAssignmentsMonth("last_month");
             $template->assignments_this_year = $this->calculateAssignmentsYear("this_year");
             $template->assignments_last_year = $this->calculateAssignmentsYear("last_year");
+            
+            $template->hide_cutoff = "01/01/01";
+            $template->hide_cutoff = date('m/d/y', Config::get('pwf_hide_cutoff'));
             
         }
     }

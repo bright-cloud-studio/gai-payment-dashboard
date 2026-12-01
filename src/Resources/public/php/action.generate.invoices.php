@@ -15,11 +15,8 @@
 	
 	$price_total = 0;
 	
-	// Connect to the DB
-    $dbh = new mysqli("localhost", "staging_user", 'q&U,zA(+WUK$kQ!cZB', "staging_contao_5_3");
-    if ($dbh->connect_error) {
-        die("Connection failed: " . $dbh->connect_error);
-    }
+	// Connect to DB (credentials come from the site's .env.local via db.php)
+	$dbh = require __DIR__ . '/db.php';
 	
     // Create our Dompdf Options class
     $options = new Options();
